@@ -1,0 +1,97 @@
+
+
+$font-main: Arial, sans-serif;
+$bg-main: #f4f4f4;
+$header-bg: rgba(250, 235, 215, 0.518);
+$title-color: #ac6e04;
+
+$card-bg: antiquewhite;
+$card-radius: 8px;
+$card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+$card-hover-scale: 1.02;
+
+$gallery-gap: 20px;
+$gallery-min-width: 250px;
+
+$text-dark: #222;
+$text-light: #555;
+
+
+
+/* Gallery grid layout */
+@mixin gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($gallery-min-width, 1fr));
+  gap: $gallery-gap;
+}
+
+/* Product card styling */
+@mixin product-card-style {
+  background: $card-bg;
+  border-radius: $card-radius;
+  box-shadow: $card-shadow;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale($card-hover-scale);
+  }
+}
+
+
+
+body {
+  font-family: $font-main;
+  margin: 0;
+  padding: 20px;
+  background: $bg-main;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDj4VKJCIdXCKAym7Yvhxb2B_ij0sc9ZuzeA&s");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.header {
+  background-color: $header-bg;
+  padding: 5px 0;
+
+  h1 {
+    text-align: center;
+    color: $title-color;
+    margin: 0;
+  }
+}
+
+
+.gallery {
+  @include gallery-grid;
+  padding-top: 25px;
+}
+
+.product-card {
+  @include product-card-style;
+
+  .product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .product-info {
+    padding: 15px;
+
+    .product-name {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+      color: $text-dark;
+    }
+
+    .product-description {
+      font-size: 0.9em;
+      color: $text-light;
+      margin-bottom: 15px;
+    }
+  }
+}
